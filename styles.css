@@ -87,6 +87,11 @@ body {
     font-weight: 500;
 }
 
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent-green);
+}
+
 .theme-btn {
     background: transparent;
     border: 1px solid var(--border-color);
@@ -166,7 +171,7 @@ body {
 }
 
 /* ==========================================================================
-   ESTILO DA CAIXINHA DA EQUIPE DO CURSO (CORRIGIDO)
+   ESTILO DA CAIXINHA DA EQUIPE DO CURSO
    ========================================================================== */
 .team-container {
     margin-top: 0.5rem;
@@ -223,7 +228,7 @@ body {
 }
 
 /* ==========================================================================
-   COMPONENTES DE CONTEÚDO (BADGES, CALLOUTS, CÓDIGO)
+   COMPONENTES DE CONTEÚDO (BADGES, CALLOUTS, CÓDIGO, TABELAS)
    ========================================================================== */
 h1 {
     font-size: 2rem;
@@ -244,7 +249,7 @@ p {
     color: var(--text-primary);
 }
 
-ul {
+ul, ol {
     margin-bottom: 1.5rem;
     padding-left: 1.5rem;
 }
@@ -293,6 +298,24 @@ code {
     font-size: 0.88rem;
 }
 
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--code-bg);
+    font-weight: 700;
+}
+
 .lesson-footer {
     display: flex;
     justify-content: space-between;
@@ -321,5 +344,8 @@ code {
     }
     .content-area {
         padding: 1rem;
+    }
+    .card-container {
+        padding: 1.5rem;
     }
 }
