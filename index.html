@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material de Estudo - Capacitação Acadêmica</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .team-info-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .team-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-green, #10B981);
+        }
+
+        .portal-grid-courses {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 25px;
+        }
+
+        .portal-card-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-green);
+            border-radius: 8px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .portal-card-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .portal-card-item h3 {
+            margin: 10px 0 8px 0;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .portal-card-item p {
+            font-size: 0.88rem;
+            line-height: 1.45;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        .btn-card-access {
+            display: inline-block;
+            text-align: center;
+            background-color: var(--accent-green);
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 8px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .btn-card-access:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 900px) {
+            .portal-grid-courses {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .portal-grid-courses {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bar de Navegação Superior -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">📚 <span>Material de Estudo</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Página Inicial</a></li>
+                <li><button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️ Modo Claro</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Estrutura Principal -->
+    <div class="course-layout">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">PORTAL</div>
+                <ul class="sidebar-menu">
+                    <li><a href="index.html" class="active">Início</a></li>
+                </ul>
+            </div>
+
+            <!-- Docência e Coordenação (FORMATADO PADRÃO) -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">CRIAÇÃO</div>
+                <div class="team-container">
+                    <div class="team-card">
+                        <div class="team-info">
+                            <a href="http://lattes.cnpq.br/3243591335541060" target="_blank" style="text-decoration: none;" class="team-info-header">
+                                <img src="https://github.com/iaradasilva.png" alt="Dra. Iara da Silva" class="team-avatar">
+                                <span class="team-name">Dra. Iara da Silva</span>
+                            </a>
+                            <span class="team-role">Pesquisadora de Pós-doc</span>
+                            <span class="team-institution">Projeto O3 - MOVER</span>
+                            <span class="team-institution">INCT - Klimapólis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Área Principal -->
+        <main class="content-area">
+            <div class="card-container">
+                <span class="badge badge-green">REPOSITÓRIO • MATERIAL DE APOIO ACADÊMICO</span>
+                <h1>Plataforma de Materiais de Estudo</h1>
+                <p>Boas-vindas! Este portal reúne guias práticos, tutoriais e materiais abertos desenvolvidos para apoiar estudantes e pesquisadores na escrita científica, análise estatística e ferramentas computacionais.</p>
+                
+                <div class="callout callout-tip">
+                    💡 <strong>Como utilizar:</strong> Escolha abaixo o material de estudo de seu interesse para acessar os módulos explicativos, códigos-fonte, exemplos e orientações passo a passo.
+                </div>
+
+                <h2>Materiais disponíveis</h2>
+
+                <div class="portal-grid-courses">
+                    
+                    <!-- CARTÃO 1: LATEX -->
+                    <div class="portal-card-item">
+                        <div>
+                            <span class="badge badge-green">DISPONÍVEL</span>
+                            <h3>📄 Editoração Científica em LaTeX</h3>
+                            <p>Guia completo para estruturação de artigos, fórmulas matemáticas, tabelas e bibliografias no Overleaf.</p>
+                        </div>
+                        <a href="latex/index.html" class="btn-card-access">Acessar Guia &rarr;</a>
+                    </div>
+
+                    <!-- CARTÃO 2: ANÁLISE DE DADOS EM SAÚDE -->
+                    <div class="portal-card-item">
+                        <div>
+                            <span class="badge badge-green">DISPONÍVEL</span>
+                            <h3>🏥 Análise de Dados em Saúde</h3>
+                            <p>Material sobre processamento de dados epidemiológicos, indicadores de saúde e relatórios biomédicos.</p>
+                        </div>
+                        <a href="dados/index.html" class="btn-card-access">Acessar Guia &rarr;</a>
+                    </div>
+
+                    <!-- CARTÃO 3: INTRODUÇÃO AO R -->
+                    <div class="portal-card-item">
+                        <div>
+                            <span class="badge badge-green">DISPONÍVEL</span>
+                            <h3>📊 Introdução ao R</h3>
+                            <p>Introdução à linguagem R para análise estatística descritiva, manipulação de dados e gráficos com ggplot2.</p>
+                        </div>
+                        <a href="r/index.html" class="btn-card-access">Acessar Guia &rarr;</a>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Script de Tema Global -->
+    <script src="script.js"></script>
+</body>
+</html>
